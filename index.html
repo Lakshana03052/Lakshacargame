@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Road Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <h1>Sky Road Runner</h1>
+      <div class="hud">
+        <div>Score: <span id="score">0</span></div>
+        <div>Lives: <span id="lives">3</span></div>
+        <div>Home: <span id="progress">0%</span></div>
+      </div>
+
+      <div class="game-area" id="gameArea">
+        <div class="road">
+          <div class="lane-line lane-line-1"></div>
+          <div class="lane-line lane-line-2"></div>
+          <div class="lane-line lane-line-3"></div>
+          <div class="house" id="house">🏠</div>
+        </div>
+
+        <div class="car" id="car"></div>
+
+        <div class="overlay" id="overlay">
+          <h2 id="overlayTitle">Drive Home!</h2>
+          <p id="overlayText">
+            Use the left and right arrow keys to switch lanes. Collect stars,
+            dodge banana peels and cones, and make it to your house.
+          </p>
+          <button id="restartBtn">Start Game</button>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Left and right arrow keys change lanes. Three lives are all you get.
+      </p>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

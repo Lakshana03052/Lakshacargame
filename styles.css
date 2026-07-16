@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #87ceeb 0%, #cfefff 100%);
+  color: #102a43;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-shell {
+  width: min(92vw, 860px);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 0.4rem;
+  font-size: 2rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  margin: 0 auto;
+  border: 4px solid #1f2937;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #8fd4ff 0%, #eaf7ff 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.road {
+  position: absolute;
+  inset: 0 0 0 0;
+  background: linear-gradient(180deg, #4b5563 0%, #374151 100%);
+}
+
+.road::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0 32%, rgba(255,255,255,0.12) 32% 68%, transparent 68% 100%);
+  background-size: 180px 100%;
+  pointer-events: none;
+}
+
+.lane-line {
+  position: absolute;
+  width: 8px;
+  height: 70px;
+  background: white;
+  top: 80px;
+  opacity: 0.8;
+  animation: laneMove 0.8s linear infinite;
+}
+
+.lane-line-1 {
+  left: 33%;
+}
+
+.lane-line-2 {
+  left: 50%;
+}
+
+.lane-line-3 {
+  left: 67%;
+}
+
+@keyframes laneMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(120px);
+  }
+}
+
+.car {
+  position: absolute;
+  bottom: 24px;
+  left: 356px;
+  width: 90px;
+  height: 48px;
+  background: #d62828;
+  border-radius: 16px 16px 10px 10px;
+  box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15);
+  transition: left 0.18s ease-out;
+  z-index: 3;
+}
+
+.car::before,
+.car::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 18px;
+  background: #111827;
+  border-radius: 50%;
+  bottom: -8px;
+}
+
+.car::before {
+  left: 10px;
+}
+
+.car::after {
+  right: 10px;
+}
+
+.car:hover {
+  filter: brightness(1.05);
+}
+
+.house {
+  position: absolute;
+  right: 52px;
+  bottom: 92px;
+  font-size: 3.4rem;
+  z-index: 2;
+}
+
+.item {
+  position: absolute;
+  font-size: 2.2rem;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+.item.star {
+  color: #ffd54f;
+  text-shadow: 0 0 8px rgba(255, 213, 79, 0.8);
+}
+
+.item.banana {
+  color: #f7c948;
+}
+
+.item.cone {
+  color: #ff7f11;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.3rem;
+  background: rgba(2, 6, 23, 0.7);
+  color: white;
+  z-index: 5;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+button {
+  margin-top: 0.8rem;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.instructions {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
